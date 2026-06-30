@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <title>{{ title }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ uri_prefix }}/assets/favicon.ico">
+    <link href="{{ uri_prefix }}/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ uri_prefix }}/assets/css/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+      .container {
+        max-width: 90% !important;
+      }
+      textarea {
+        resize: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="content" class="container">
+      {% if user %}
+        <div class="position-absolute top-0 end-0" style="padding-right: 2em; padding-top: 0.5em;">
+          <span id="user-name" style="vertical-align: middle;">{{ user.name }} ({{ user.preferred_username }})</span>
+          <a class="btn btn-primary btn-sm m-1" id="logout" href="{{ uri_prefix }}/logout">Выйти</a>
+        </div>
+      {% endif %}
+      
+      <h1>{{ title }}</h1>
+      <hr>
+      <div>
+        <a href="{{ uri_prefix }}/good-deed" class="btn btn-primary mr-1">Добавить хорошее дело</a>
+        <a href="{{ uri_prefix }}/admin" class="btn btn-primary mr-1">Администрирование</a>
+      </div>
+      <hr>
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

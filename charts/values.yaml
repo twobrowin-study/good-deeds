@@ -1,0 +1,65 @@
+container:
+  image: twobrowin/good-deeds:1.0.5
+  imagePullPolicy: IfNotPresent
+  containerPort: 8080
+
+containers:
+  env:
+  - name: TZ
+    value: Europe/Moscow
+  
+  - name: PATH_SECURE
+    value: "true"
+  - name: PATH_PREFIX
+    value: 
+
+  - name: POSTGRES_HOST
+    value: postgres.boxed-bots.ru:5432
+  - name: POSTGRES_DB
+    value: good-deeds-2026
+  - name: POSTGRES_USER
+    value: good-deeds-2026
+  - name: POSTGRES_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: good-deeds-2026
+        key: postgres_password
+
+  - name: MINIO_HOST
+    value: minio.boxed-bots.ru
+  - name: MINIO_SECURE
+    value: "true"
+  - name: MINIO_ACCESS_KEY
+    value: good-deeds-2026
+  - name: MINIO_SECRET_KEY
+    valueFrom:
+      secretKeyRef:
+        name: good-deeds-2026
+        key: minio_secret_key
+  - name: MINIO_BUCKET
+    value: good-deeds-2026
+
+  - name: KEYCLOAK_URL
+    value: https://keycloak.boxed-bots.ru
+  - name: KEYCLOAK_REALM
+    value: master
+  - name: KEYCLOAK_CLIENT
+    value: good-deeds-2026
+  - name: KEYCLOAK_SECRET
+    valueFrom:
+      secretKeyRef:
+        name: good-deeds-2026
+        key: keycloak_secret
+  - name: KEYCLOAK_VERIFY
+    value: "true"
+  
+  resources:
+    requests:
+      cpu: 100m
+      memory: 100M
+    limits:
+      cpu: 300m
+      memory: 300M
+
+ingress:
+  host: good-deeds-2026.boxed-bots.ru

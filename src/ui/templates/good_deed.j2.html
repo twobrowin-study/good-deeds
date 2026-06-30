@@ -1,0 +1,34 @@
+{% extends "base.j2.html" %}
+
+{% block content %}
+<form action="" method="post" class="form" target="_self" name="good_deed" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label for="name" class="form-label">Введи своё имя: </label>
+    <input type="text" name="name" id="name" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <label for="deed" class="form-label">Какое хорошее дело ты сделал(-а): </label>
+    <textarea name="deed" id="deed" class="form-control" required></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="photo" class="form-label">Фото подтверждение: </label>
+    <input type="file" name="photo" id="photo" accept="image/png, image/jpeg" class="form-control" required />
+  </div>
+  <div class="mb-3">
+    <input type="submit" class="btn btn-primary" value="Отправить хорошее дело!!" />
+  </div>
+</form>
+
+{% if created %}
+  <div id='created' class="alert alert-success" role="alert">
+    Твоё хорошее дело записано!
+  </div>
+{% endif %}
+
+{% if error %}
+<div id='there-was-en-error' class="alert alert-danger d-none" role="alert">
+  Произошла ошибка
+</div>
+{% endif %}
+
+{% endblock %}

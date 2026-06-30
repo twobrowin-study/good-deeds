@@ -1,0 +1,38 @@
+{% extends "base.j2.html" %}
+
+{% block content %}
+  <table id="good-deeds-table" class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th id="good-deeds-created_at">Дата</th>
+        <th id="good-deeds-name">Имя</th>
+        <th id="good-deeds-deed">Хорошее дело</th>
+        <th id="good-deeds-photo">Фото подтверждение</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for good_deed in good_deeds %}
+        <tr id="good-deeds-{{ good_deed.id }}">
+          <td id="good-deeds-{{ good_deed.id }}-created_at">
+            <input type="text" id="good-deeds-{{ good_deed.id }}-created_at-value" class="form-control" disabled value="{{ good_deed.created_at.strftime('%d.%m.%Y %H:%M') }}"/>
+          </td>
+          <td id="good-deeds-{{ good_deed.id }}-name">
+            <input type="text" id="good-deeds-{{ good_deed.id }}-name-value" class="form-control" disabled value="{{ good_deed.name }}"/>
+          </td>
+          <td id="good-deeds-{{ good_deed.id }}-deed">
+            <textarea id="good-deeds-{{ good_deed.id }}-deed-value" class="form-control" disabled>{{ good_deed.deed }}</textarea>
+          </td>
+          <td id="good-deeds-{{ good_deed.id }}-photo">
+            <img
+              id="good-deeds-{{ good_deed.id }}-photo-value"
+              class="img-thumbnail"
+              alt="Фото не найдено"
+              style="max-height: 200px; max-width: 200px;"
+              src="{{ uri_prefix }}/minio/{{ minio_bucket }}/{{ good_deed.photo }}"
+            />
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
